@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="sk">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,75 +9,21 @@
     <meta property="og:description" content="Oficiálny portál Underground Street Collective a A.I. Auru Trinity." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7G5BNGMJG3"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7G5BNGMJG3', {
+        send_page_view: false // Managed via React Router navigation for single-page app precision
+      });
+    </script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" async defer></script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs, addDoc, query, where, serverTimestamp } from 'firebase/firestore';
-
-const firebaseConfig = {
-  apiKey: "TU_VLOŽ_SVOJ_API_KĽÚČ", // Nájdeš ho v nastaveniach tvojho Firebase projektu
-  authDomain: "gen-lang-client-0522793792.firebaseapp.com",
-  projectId: "gen-lang-client-0522793792"
-};
-
-const app = initializeApp(firebaseConfig);
-// Pripojenie k tvojej špecifickej databáze
-const db = getFirestore(app, "ai-studio-undergroundstree-952d8201-1a5a-449b-8f93-0db757f273b0");
-
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const corsHeaders = {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Content-Type': 'application/json'
-    };
-
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders });
-    }
-
-    // 1. BEZPEČNÉ ZÍSKANIE PRODUKTOV (Zobrazia sa len tie, ktoré nie sú skryté)
-    if (url.pathname === '/api/products' && request.method === 'GET') {
-      try {
-        const q = query(collection(db, "products"), where("status", "!=", "hidden"));
-        const snapshot = await getDocs(q);
-        const products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        return new Response(JSON.stringify(products), { headers: corsHeaders });
-      } catch (e) {
-        return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: corsHeaders });
-      }
-    }
-
-    // 2. REGISTRÁCIA DO NEWSLETTERU (Presne podľa tvojich pravidiel pre earlyAccess!)
-    if (url.pathname === '/api/early-access' && request.method === 'POST') {
-      try {
-        const body: any = await request.json();
-        if (!body.email || body.email.length > 256) {
-          return new Response(JSON.stringify({ error: "Neplatný email" }), { status: 400, headers: corsHeaders });
-        }
-
-        const newLead = {
-          email: body.email,
-          source: "cloudflare-worker",
-          createdAt: serverTimestamp() // Toto zaručí prechod cez pravidlo 'data.createdAt == request.time'
-        };
-
-        const docRef = await addDoc(collection(db, "earlyAccess"), newLead);
-        return new Response(JSON.stringify({ success: true, id: docRef.id }), { headers: corsHeaders });
-      } catch (e) {
-        return new Response(JSON.stringify({ error: e.message }), { status: 400, headers: corsHeaders });
-      }
-    }
-
-    return new Response(JSON.stringify({ error: "Nenájdené" }), { status: 404, headers: corsHeaders });
-  }
-};
-
-

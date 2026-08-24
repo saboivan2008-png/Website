@@ -20,6 +20,7 @@ import {
 import { Link } from 'react-router-dom';
 import { db } from '../lib/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { trackPillarEngagement } from '../lib/analytics';
 import solidarityImg from '../assets/images/usc_solidarity_brutalist_1787064778469.jpg';
 
 export default function USCSolidarity() {
@@ -59,6 +60,11 @@ export default function USCSolidarity() {
         ...helpForm,
         status: 'pending_review',
         createdAt: serverTimestamp()
+      });
+      trackPillarEngagement('USC_SOLIDARITY', 'help_case_submitted', {
+        help_type: helpForm.helpType,
+        urgency: helpForm.urgency,
+        city: helpForm.city
       });
       setHelpSuccess(true);
       setHelpForm({

@@ -22,6 +22,7 @@ import {
 import { Link } from 'react-router-dom';
 import { db } from '../lib/firebase';
 import { collection, onSnapshot, query, addDoc, serverTimestamp } from 'firebase/firestore';
+import { trackWorkerMatching, trackPillarEngagement } from '../lib/analytics';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -160,6 +161,15 @@ export default function USCWork() {
         ...applyForm,
         status: 'new',
         createdAt: serverTimestamp()
+      });
+
+      // Google Analytics 4: Track Worker application & Pillar engagement
+      trackWorkerMatching(selectedJob.title, selectedJob.location);
+      trackPillarEngagement('USC_WORK', 'job_application_submitted', {
+        job_id: selectedJob.id,
+        job_title: selectedJob.title,
+        experience: applyForm.experience,
+        german_level: applyForm.hasGermanLanguage
       });
 
       setApplySuccessId(docRef.id);

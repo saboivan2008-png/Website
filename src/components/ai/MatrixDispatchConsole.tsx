@@ -498,16 +498,19 @@ export default function MatrixDispatchConsole({ initialPillar = 'ALL_PILLARS', e
             <Cpu className="w-6 h-6 animate-pulse" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="bg-red-600 text-white font-mono text-[10px] font-black px-2 py-0.5 uppercase border border-white">
                 LIVE AI COPILOT // 3.69
               </span>
-              <span className="text-zinc-500 font-mono text-xs hidden sm:inline">
-                GEMINI 3.7 FLASH CORE
+              <span className="bg-blue-950/80 text-blue-300 border border-blue-500/40 font-mono text-[10px] px-2 py-0.5">
+                🌐 auru.space
+              </span>
+              <span className="bg-purple-950/80 text-purple-300 border border-purple-500/40 font-mono text-[10px] px-2 py-0.5 hidden sm:inline">
+                ⚡ website.basterix31.workers.dev
               </span>
             </div>
-            <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-white flex items-center gap-2">
-              U.S.C. Matrix <span className="text-amber-500">AI Dispečing</span>
+            <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-white flex items-center gap-2 mt-1">
+              U.S.C. Matrix <span className="text-amber-500">AI Multitasking Dispečing</span>
             </h2>
           </div>
         </div>

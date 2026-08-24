@@ -13,11 +13,22 @@ export interface DispatchMessage {
   text: string;
   timestamp: string;
   pillar?: MatrixPillar;
+  status?: 'sending' | 'complete' | 'error';
   metadata?: {
     calculationType?: string;
     metrics?: Record<string, string | number>;
     tags?: string[];
   };
+}
+
+export interface MultitaskThread {
+  id: string;
+  title: string;
+  pillar: MatrixPillar;
+  messages: DispatchMessage[];
+  status: 'idle' | 'running' | 'completed' | 'error';
+  lastActive: number;
+  inputDraft: string;
 }
 
 export interface RouteCalcParams {

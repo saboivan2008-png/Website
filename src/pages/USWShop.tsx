@@ -22,6 +22,7 @@ import { db } from '../lib/firebase';
 import { collection, onSnapshot, query, where, addDoc, serverTimestamp } from 'firebase/firestore';
 import { uswProducts } from '../data';
 import { generateOrderReceiptPdf } from '../lib/documentGenerator';
+import { trackShopAction, trackPillarEngagement } from '../lib/analytics';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -116,6 +117,19 @@ export default function USWShop() {
       };
 
       const orderRef = await addDoc(collection(db, 'orders'), orderPayload);
+
+      // Google Analytics 4: Track U.S.W Purchase & Pillar engagement
+      trackShopAction('purchase', {
+        id: selectedProduct.id,
+        name: selectedProduct.name,
+        price: totalAmount,
+        category: activeCategory
+      });
+      trackPillarEngagement('USW_STREETWEAR', 'order_placed', {
+        payment_method: paymentMethod,
+        total_amount: totalAmount,
+        quantity
+      });
 
       setLastCompletedOrder({
         id: orderRef.id,

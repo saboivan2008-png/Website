@@ -25,6 +25,7 @@ import confetti from 'canvas-confetti';
 import { db } from '../lib/firebase';
 import { collection, onSnapshot, query, addDoc, serverTimestamp } from 'firebase/firestore';
 import { generateOrderReceiptPdf } from '../lib/documentGenerator';
+import { trackLogisticsCalc, trackPillarEngagement } from '../lib/analytics';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -177,6 +178,16 @@ export default function USCRent() {
       };
 
       const resDoc = await addDoc(collection(db, 'rental_bookings'), bookingPayload);
+
+      // Google Analytics 4: Track Rental Reservation & Pillar Activity
+      trackLogisticsCalc('Bratislava Garáž', 'Vozidlo: ' + selectedVehicle.name, selectedVehicle.type);
+      trackPillarEngagement('RENT_A_WHEEL', 'vehicle_reservation_created', {
+        vehicle_id: selectedVehicle.id,
+        vehicle_name: selectedVehicle.name,
+        duration_days: reservationForm.durationDays,
+        purpose: reservationForm.purpose,
+        payment_method: depositPaymentMethod
+      });
 
       setLastBookingData({
         id: resDoc.id,

@@ -13,6 +13,9 @@ import Login from './pages/Login';
 import AdminDashboard from './pages/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 import PageTransition from './components/PageTransition';
+import Ritual369Page from './pages/Ritual369Page';
+import GlobalCopilotChat from './components/ai/GlobalCopilotChat';
+import AnalyticsTracker from './components/AnalyticsTracker';
 import { AuthProvider } from './contexts/AuthContext';
 
 function AnimatedRoutes() {
@@ -30,6 +33,8 @@ function AnimatedRoutes() {
         <Route path="/rent-a-wheel" element={<PageTransition><USCRent /></PageTransition>} />
         <Route path="/usc-work" element={<PageTransition><USCWork /></PageTransition>} />
         <Route path="/trade" element={<PageTransition><USCTrade /></PageTransition>} />
+        <Route path="/ritual-369" element={<PageTransition><Ritual369Page /></PageTransition>} />
+        <Route path="/369-ritual" element={<PageTransition><Ritual369Page /></PageTransition>} />
         
         {/* Admin Routes */}
         <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
@@ -52,7 +57,9 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <AnalyticsTracker />
         <AnimatedRoutes />
+        <GlobalCopilotChat />
       </BrowserRouter>
     </AuthProvider>
   );

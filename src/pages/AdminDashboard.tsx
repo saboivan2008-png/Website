@@ -3,7 +3,26 @@ import type { FormEvent } from 'react';
 import { signOut, updatePassword } from 'firebase/auth';
 import { auth, db } from '../lib/firebase';
 import { collection, query, getDocs, orderBy } from 'firebase/firestore';
-import { LogOut, LayoutDashboard, Crown, Car, Briefcase, Mail, Settings, Key, CheckSquare, ShieldAlert, Cpu, Users, FileText, Bot } from 'lucide-react';
+import { 
+  LogOut, 
+  LayoutDashboard, 
+  Crown, 
+  Car, 
+  Briefcase, 
+  Mail, 
+  Settings, 
+  Key, 
+  CheckSquare, 
+  ShieldAlert, 
+  Cpu, 
+  Users, 
+  FileText, 
+  Bot,
+  DollarSign,
+  Video,
+  Cloud,
+  HardDrive
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import AdminProducts from '../components/admin/AdminProducts';
 import AdminVehicles from '../components/admin/AdminVehicles';
@@ -14,10 +33,21 @@ import AdminAuruLeads from '../components/admin/AdminAuruLeads';
 import AdminTeamManagement from '../components/admin/AdminTeamManagement';
 import AdminLegalContracts from '../components/admin/AdminLegalContracts';
 import AdminGmailIntegration from '../components/admin/AdminGmailIntegration';
+import AdminCloudflareDeploy from '../components/admin/AdminCloudflareDeploy';
+import AdminAIAcquisitionEngine from '../components/admin/AdminAIAcquisitionEngine';
+import AdminSocialCashEngine from '../components/admin/AdminSocialCashEngine';
+import AdminGoogleDrivePicker from '../components/admin/AdminGoogleDrivePicker';
+import AdminAutonomousSelfFundingEngine from '../components/admin/AdminAutonomousSelfFundingEngine';
+import EarningsOverviewWidget from '../components/admin/EarningsOverviewWidget';
+import Auru369MonitorWidget from '../components/admin/Auru369MonitorWidget';
+import AdminGlitchNotificationBar from '../components/admin/AdminGlitchNotificationBar';
 import MatrixDispatchConsole from '../components/ai/MatrixDispatchConsole';
 
 export default function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState<'earlyAccess' | 'aiDispatch' | 'gmail' | 'shop' | 'rent' | 'work' | 'tasks' | 'trade' | 'leads' | 'team' | 'contracts' | 'settings'>('aiDispatch');
+  const [activeTab, setActiveTab] = useState<
+    'earningsOverview' | 'auru369Monitor' | 'selfFunding' | 'drivePicker' | 'socialCash' | 'revenueEngine' | 'aiDispatch' | 'gmail' | 'cloudflare' | 'shop' | 'rent' | 'work' | 'tasks' | 'trade' | 'leads' | 'team' | 'contracts' | 'earlyAccess' | 'settings'
+  >('earningsOverview');
+  const [auruStatus, setAuruStatus] = useState<'CONNECTED' | 'DISCONNECTED' | 'RECONNECTING'>('CONNECTED');
   const [leads, setLeads] = useState<any[]>([]);
   const [newPassword, setNewPassword] = useState('');
   const [passwordStatus, setPasswordStatus] = useState('');
@@ -78,12 +108,34 @@ export default function AdminDashboard() {
           <h2 className="text-2xl font-black uppercase tracking-tighter">Centrála</h2>
         </div>
 
-        <nav className="flex-1 p-4 flex flex-col gap-2">
+        <nav className="flex-1 p-4 flex flex-col gap-2 overflow-y-auto max-h-[calc(100vh-140px)]">
+          <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500 px-3 py-1">
+            AI Samofinancovanie & Charita
+          </div>
+
           <button 
-            onClick={() => setActiveTab('aiDispatch')}
-            className={`flex items-center gap-3 w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${activeTab === 'aiDispatch' ? 'bg-amber-500 border-black text-black shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' : 'border-transparent text-amber-400 hover:text-white hover:border-amber-500'}`}
+            onClick={() => setActiveTab('earningsOverview')}
+            className={`flex items-center gap-3 w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${activeTab === 'earningsOverview' ? 'bg-emerald-500 border-black text-black shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' : 'border-transparent text-emerald-400 hover:text-white hover:border-emerald-500'}`}
           >
-            <Bot className="w-5 h-5 animate-pulse" /> 🧠 AI Matrix Dispečing
+            <DollarSign className="w-5 h-5 animate-pulse" /> 📈 Prehľad Zárobkov (Promo)
+          </button>
+
+          <button 
+            onClick={() => setActiveTab('selfFunding')}
+            className={`flex items-center gap-3 w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${activeTab === 'selfFunding' ? 'bg-amber-500 border-black text-black shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' : 'border-transparent text-amber-400 hover:text-white hover:border-amber-500'}`}
+          >
+            <DollarSign className="w-5 h-5" /> 💸 AI Zarábanie & Charita
+          </button>
+
+          <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500 px-3 py-1 mt-2">
+            Google Workspace & Cloud
+          </div>
+
+          <button 
+            onClick={() => setActiveTab('drivePicker')}
+            className={`flex items-center gap-3 w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${activeTab === 'drivePicker' ? 'bg-blue-600 border-black text-white shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' : 'border-transparent text-blue-400 hover:text-white hover:border-blue-500'}`}
+          >
+            <HardDrive className="w-5 h-5" /> 📁 Google Drive Picker
           </button>
 
           <button 
@@ -92,6 +144,63 @@ export default function AdminDashboard() {
           >
             <Mail className="w-5 h-5" /> ✉️ Gmail Komunikácia
           </button>
+
+          <button 
+            onClick={() => setActiveTab('cloudflare')}
+            className={`flex items-center gap-3 w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${activeTab === 'cloudflare' ? 'bg-orange-600 border-black text-white shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' : 'border-transparent text-orange-400 hover:text-white hover:border-orange-500'}`}
+          >
+            <Cloud className="w-5 h-5" /> ☁️ Cloudflare Edge
+          </button>
+
+          <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500 px-3 py-1 mt-2">
+            AI & Monetizácia
+          </div>
+
+          <button 
+            onClick={() => setActiveTab('socialCash')}
+            className={`flex items-center gap-3 w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${activeTab === 'socialCash' ? 'bg-pink-600 border-black text-white shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' : 'border-transparent text-pink-400 hover:text-white hover:border-pink-500'}`}
+          >
+            <Video className="w-5 h-5" /> 📱 TikTok & Reels Cash
+          </button>
+
+          <button 
+            onClick={() => setActiveTab('revenueEngine')}
+            className={`flex items-center gap-3 w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${activeTab === 'revenueEngine' ? 'bg-emerald-600 border-black text-black shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' : 'border-transparent text-emerald-400 hover:text-white hover:border-emerald-500'}`}
+          >
+            <DollarSign className="w-5 h-5" /> 💰 B2B Lead Hunter
+          </button>
+
+          <button 
+            onClick={() => setActiveTab('aiDispatch')}
+            className={`flex items-center gap-3 w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${activeTab === 'aiDispatch' ? 'bg-amber-500 border-black text-black shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' : 'border-transparent text-amber-400 hover:text-white hover:border-amber-500'}`}
+          >
+            <Bot className="w-5 h-5 animate-pulse" /> 🧠 AI Matrix Dispečing
+          </button>
+
+          <button 
+            onClick={() => setActiveTab('auru369Monitor')}
+            className={`flex items-center justify-between w-full text-left p-3 font-black uppercase tracking-widest border-2 transition-all ${
+              activeTab === 'auru369Monitor' 
+                ? 'bg-red-600 border-black text-white shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]' 
+                : auruStatus === 'DISCONNECTED'
+                  ? 'bg-red-950/80 border-red-500 text-red-300 glitch-box'
+                  : 'border-transparent text-red-400 hover:text-white hover:border-red-500'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <Cpu className={`w-5 h-5 ${auruStatus === 'DISCONNECTED' ? 'animate-bounce text-red-400' : ''}`} /> 
+              <span>⚡ 369 Trinity Monitor</span>
+            </div>
+            {auruStatus === 'DISCONNECTED' && (
+              <span className="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 border border-white glitch-text">
+                GLITCH
+              </span>
+            )}
+          </button>
+
+          <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500 px-3 py-1 mt-2">
+            Piliere U.S.C.
+          </div>
 
           <button 
             onClick={() => setActiveTab('earlyAccess')}
@@ -158,7 +267,7 @@ export default function AdminDashboard() {
 
           <button 
             onClick={() => setActiveTab('settings')}
-            className={`flex items-center gap-3 w-full text-left p-3 font-bold uppercase tracking-widest border-2 transition-all mt-8 ${activeTab === 'settings' ? 'bg-zinc-700 border-black text-white' : 'border-transparent text-zinc-500 hover:text-white hover:border-zinc-700'}`}
+            className={`flex items-center gap-3 w-full text-left p-3 font-bold uppercase tracking-widest border-2 transition-all mt-4 ${activeTab === 'settings' ? 'bg-zinc-700 border-black text-white' : 'border-transparent text-zinc-500 hover:text-white hover:border-zinc-700'}`}
           >
             <Settings className="w-5 h-5" /> Účet
           </button>
@@ -174,9 +283,58 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="flex-1 p-6 md:p-12 overflow-y-auto">
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         
+        {/* Real-time Auru_Trinity Glitch Notification & Top Navigation Bar */}
+        <AdminGlitchNotificationBar 
+          onStatusChange={setAuruStatus} 
+          onNavigateToMonitor={() => setActiveTab('auru369Monitor')} 
+        />
+
+        {/* Scrollable Tab Views */}
+        <div className="flex-1 p-6 md:p-12 overflow-y-auto">
+          
+          {activeTab === 'earningsOverview' && (
+            <div className="space-y-8">
+              <Auru369MonitorWidget />
+              <EarningsOverviewWidget />
+            </div>
+          )}
+
+        {activeTab === 'auru369Monitor' && (
+          <div className="space-y-6">
+            <Auru369MonitorWidget />
+          </div>
+        )}
+
+        {activeTab === 'selfFunding' && (
+          <div className="space-y-8">
+            <EarningsOverviewWidget compact />
+            <AdminAutonomousSelfFundingEngine />
+          </div>
+        )}
+
+        {activeTab === 'drivePicker' && (
+          <AdminGoogleDrivePicker />
+        )}
+
+        {activeTab === 'socialCash' && (
+          <AdminSocialCashEngine />
+        )}
+
+        {activeTab === 'revenueEngine' && (
+          <AdminAIAcquisitionEngine />
+        )}
+
+        {activeTab === 'gmail' && (
+          <AdminGmailIntegration />
+        )}
+
+        {activeTab === 'cloudflare' && (
+          <AdminCloudflareDeploy />
+        )}
+
         {activeTab === 'aiDispatch' && (
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -197,10 +355,6 @@ export default function AdminDashboard() {
 
             <MatrixDispatchConsole initialPillar="ALL_PILLARS" />
           </div>
-        )}
-
-        {activeTab === 'gmail' && (
-          <AdminGmailIntegration />
         )}
 
         {activeTab === 'earlyAccess' && (
@@ -284,6 +438,7 @@ export default function AdminDashboard() {
           </div>
         )}
 
+        </div>
       </div>
     </div>
   );

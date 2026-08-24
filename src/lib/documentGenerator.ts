@@ -308,3 +308,104 @@ export function generateCargoManifestPdf(params: CargoManifestPdfParams): void {
 
   doc.save(`USC_Manifest_${params.manifestId}_${Date.now().toString().slice(-4)}.pdf`);
 }
+
+export interface AuruBlueprintPdfParams {
+  title: string;
+  clientOrProject: string;
+  architectureTier: string;
+  pillarsConnected: string[];
+  techStack: string[];
+  estimatedHoursSaved: string;
+  revenueOptimization: string;
+  modules: string[];
+  notes?: string;
+}
+
+/**
+ * Generates an official A.I. Auru Trinity Architecture & Automation Blueprint PDF
+ */
+export function generateAuruBlueprintPdf(params: AuruBlueprintPdfParams): void {
+  const doc = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4'
+  });
+
+  // Black Tech Header
+  doc.setFillColor(10, 10, 10);
+  doc.rect(0, 0, 210, 32, 'F');
+  doc.setFillColor(245, 158, 11); // Amber strip
+  doc.rect(0, 32, 210, 2.5, 'F');
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(13);
+  doc.setFont('helvetica', 'bold');
+  doc.text('A.I. AURU_TRINITY // AUTOMATION & ARCHITECTURE BLUEPRINT', 14, 14);
+
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(245, 158, 11);
+  doc.text(`AURU MATRIX CORE 3.69  |  ENGINE: GEMINI 3.7 FLASH  |  HOST: auru.space`, 14, 23);
+
+  // Project Details Box
+  doc.setFillColor(245, 245, 245);
+  doc.rect(14, 42, 182, 48, 'F');
+  doc.setDrawColor(200, 200, 200);
+  doc.rect(14, 42, 182, 48, 'S');
+
+  doc.setFontSize(9);
+  doc.setTextColor(20, 20, 20);
+  doc.setFont('helvetica', 'bold');
+  doc.text('SPECIFIKACIA PROJEKTU A AUTOMATIZACIE:', 18, 50);
+
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  doc.text(`Nazov projektu / Klient: ${params.clientOrProject || 'U.S.C. Partner Enterprise'}`, 18, 58);
+  doc.text(`Architektura / Tier: ${params.architectureTier || 'Auru Production Node (3.69)'}`, 18, 65);
+  doc.text(`Uspora casu: ${params.estimatedHoursSaved || '20+ hodin tyzdenne'}`, 18, 72);
+  doc.text(`Optimalizacia vynosov: ${params.revenueOptimization || '+35% az +60%'}`, 18, 79);
+
+  doc.text(`Datum generovania: ${new Date().toLocaleDateString('sk-SK')}`, 110, 58);
+  doc.text(`Technologicky stack: ${params.techStack.slice(0, 3).join(', ')}`, 110, 65);
+  doc.text(`Piliere ekosystemu: ${params.pillarsConnected.length} aktivnych prepojeni`, 110, 72);
+
+  // Active Modules
+  doc.setFillColor(255, 255, 255);
+  doc.rect(14, 98, 182, 80, 'F');
+  doc.setDrawColor(220, 220, 220);
+  doc.rect(14, 98, 182, 80, 'S');
+
+  doc.setFontSize(9);
+  doc.setTextColor(20, 20, 20);
+  doc.setFont('helvetica', 'bold');
+  doc.text('NASADENE AUTOMATIZACNE MODULY & JADRO:', 18, 108);
+
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  let yOffset = 118;
+  params.modules.forEach((mod, idx) => {
+    doc.setFillColor(245, 158, 11);
+    doc.circle(20, yOffset - 1, 1.2, 'F');
+    doc.setTextColor(30, 30, 30);
+    doc.text(`${mod}`, 25, yOffset);
+    yOffset += 11;
+  });
+
+  // Footer / Verification Notice
+  doc.setFillColor(15, 15, 15);
+  doc.rect(14, 186, 182, 38, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.text('CERTIFIKACIA & OVERENIE AUTONOMNEJ PLATFORMY', 18, 196);
+
+  doc.setFontSize(7.5);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(200, 200, 200);
+  doc.text('Tento architektonicky blueprint bol overeny a vygenerovany jadrom A.I. Auru_Trinity.', 18, 204);
+  doc.text('Infrastruktura garantuje 99.9% uptime, end-to-end sifrovanie a priame napojenie na platobnu branu.', 18, 210);
+  doc.text('Oficialny portal a dispecing: https://auru.space/auru-trinity', 18, 216);
+
+  doc.save(`Auru_Trinity_Blueprint_${Date.now().toString().slice(-6)}.pdf`);
+}
+

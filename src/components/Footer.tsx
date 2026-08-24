@@ -61,8 +61,17 @@ export default function Footer() {
 
       {/* Footer */}
       <footer className="py-12 px-6 border-t-8 border-black bg-zinc-950 text-center font-black uppercase tracking-widest relative group">
-        <p className="text-zinc-400 mb-4">© {new Date().getFullYear()} U.S.C S.R.O. // STREET CERTIFIED.</p>
-        <p className="text-zinc-600">Garaged in Bratislava.</p>
+        <div className="flex flex-wrap justify-center items-center gap-6 text-xs font-mono text-zinc-400 mb-6">
+          <a href="/#services" className="hover:text-amber-400 transition-colors">6 Pilierov</a>
+          <a href="/ritual-369" className="text-amber-500 hover:text-amber-300 transition-colors">🔥 369 Rituál</a>
+          <a href="/auru-trinity" className="text-emerald-400 hover:text-emerald-300 transition-colors">Auru Trinity AI</a>
+          <a href="/usw" className="hover:text-red-500 transition-colors">U.S.W Shop</a>
+          <a href="/rent-a-wheel" className="hover:text-white transition-colors">Rent a Wheel</a>
+          <a href="/usc-work" className="hover:text-amber-400 transition-colors">U.S.C. Work</a>
+        </div>
+
+        <p className="text-zinc-400 mb-2">© {new Date().getFullYear()} U.S.C S.R.O. // STREET CERTIFIED.</p>
+        <p className="text-zinc-600 text-xs">Garaged in Bratislava // 369 Mindset.</p>
         
         {/* Secret Login Trigger */}
         <a 

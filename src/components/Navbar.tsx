@@ -42,21 +42,56 @@ export default function Navbar() {
             hidden: { opacity: 0 },
             visible: {
               opacity: 1,
-              transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+              transition: { staggerChildren: 0.08, delayChildren: 0.1 }
             }
           }}
-          className="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest text-zinc-400"
+          className="hidden lg:flex items-center gap-6 text-xs font-black uppercase tracking-widest text-zinc-300 font-mono"
         >
           <motion.div variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }}>
-            <Link to="/" className="relative hover:text-amber-500 transition-colors overflow-hidden group inline-block">
-              Centrála
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-amber-500 -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+            <Link to="/" className="hover:text-amber-400 transition-colors">
+              HQ Centrála
             </Link>
           </motion.div>
+
           <motion.div variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }}>
-            <Link to="/usw" className="relative hover:text-amber-500 transition-colors overflow-hidden group inline-block">
-              U.S.W Shop
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-amber-500 -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+            <Link to="/auru-trinity" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+              ⚡ Auru Trinity
+            </Link>
+          </motion.div>
+
+          <motion.div variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }}>
+            <Link to="/usw" className="text-red-500 hover:text-red-400 transition-colors">
+              👑 U.S.W Shop
+            </Link>
+          </motion.div>
+
+          <motion.div variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }}>
+            <Link to="/rent-a-wheel" className="hover:text-white transition-colors">
+              🚗 Rent a Wheel
+            </Link>
+          </motion.div>
+
+          <motion.div variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }}>
+            <Link to="/usc-work" className="text-amber-400 hover:text-amber-300 transition-colors">
+              🔨 U.S.C. Work
+            </Link>
+          </motion.div>
+
+          <motion.div variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }}>
+            <Link to="/usc-solidarity" className="hover:text-white transition-colors">
+              🤝 Solidarita
+            </Link>
+          </motion.div>
+
+          <motion.div variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }}>
+            <Link to="/ritual-369" className="text-amber-500 hover:text-amber-300 transition-colors">
+              🔥 369 Rituál
+            </Link>
+          </motion.div>
+
+          <motion.div variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }}>
+            <Link to="/admin" className="px-3 py-1 bg-amber-500 text-black font-black uppercase text-[10px] border border-black shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] hover:bg-amber-400 transition-all">
+              ADMIN
             </Link>
           </motion.div>
         </motion.div>
